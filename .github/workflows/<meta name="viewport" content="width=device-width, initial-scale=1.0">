@@ -1,0 +1,64 @@
+https://YOURUSERNAME.github.io/concerthub
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+function openSection(section) {
+  const content = document.getElementById("content");
+
+  if (section === "hotels") {
+    content.innerHTML = `
+      <h2>🏨 Hotels Near Venue</h2>
+      <p><b>Hotel Sunrise</b><br>₹2,500/night • 1.2 km<br>📞 Call | 💬 WhatsApp</p>
+      <p><b>Metro Inn</b><br>₹1,800/night • 800 m<br>📞 Call | 💬 WhatsApp</p>
+    `;
+  }
+
+  if (section === "restaurants") {
+    content.innerHTML = `
+      <h2>🍽 Restaurants & Cafés</h2>
+      <p><b>Spice Junction</b><br>Open till 11 PM • 500 m</p>
+      <p><b>Cafe Beat</b><br>Snacks & Coffee • 300 m</p>
+    `;
+  }
+
+  if (section === "transport") {
+    content.innerHTML = `
+      <h2>🚕 Transport Near Concert</h2>
+      <p><b>City Taxi Stand</b><br>Gate 2 • Till 1:30 AM<br>Fixed concert fare</p>
+      <p><b>Concert Cab Partner</b><br>Pickup: Metro Exit B<br>₹350–₹500</p>
+    `;
+  }
+
+  if (section === "parking") {
+    content.innerHTML = `
+      <h2>🅿 Parking Near Venue</h2>
+      <p><b>Mall Parking</b><br>₹100/hour • 400 m</p>
+      <p><b>Open Ground Parking</b><br>₹80 flat • 600 m</p>
+    `;
+  }
+}
+<script>
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+
+  const btn = document.createElement("button");
+  btn.innerText = "📲 Install Concert Hub App";
+  btn.style.position = "fixed";
+  btn.style.bottom = "20px";
+  btn.style.right = "20px";
+  btn.style.padding = "12px";
+  btn.style.background = "#ff9800";
+  btn.style.border = "none";
+  btn.style.borderRadius = "10px";
+  btn.style.fontSize = "14px";
+
+  btn.onclick = () => {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => {
+      btn.remove();
+    });
+  };
+
+  document.body.appendChild(btn);
+});
+</script>
